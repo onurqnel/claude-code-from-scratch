@@ -16,5 +16,6 @@ SCRIPT_DIR="$(dirname "$0")"
 PYTHONPATH="$SCRIPT_DIR" exec uv run \
   --project "$SCRIPT_DIR" \
   --quiet \
+  --env-file "$SCRIPT_DIR/.env" \
   python -P -m app.main \
   "$@"
