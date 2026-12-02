@@ -6,33 +6,11 @@ My implementation of the CodeCrafters
 ["Build Your own Claude Code"](https://codecrafters.io/challenges/claude-code)
 challenge.
 
-Claude Code is a terminal-based AI coding assistant: an LLM that understands
-code and completes programming tasks by calling tools. The goal of this project
-is to build one myself, capable of reading and editing files, running commands,
-and iterating until a task is done, without using an agent framework.
+The goal of this project is to build one myself, capable of reading and editing files, running commands, and iterating until a task is done, without using an agent framework.
 
 ## Why I'm building it
 
-AI agents that act on a codebase (Claude Code, Cursor, Copilot's agent mode)
-are quickly becoming part of everyday development. I wanted to understand what
-is actually happening inside them: how a model "reads" a file, how a JSON
-schema turns into a real action, and how an agent decides it is finished.
-Building the core loop by hand is the most direct way to find out.
-
-## What it does today
-
-```sh
-./your_program.sh -p "Read README.md"
-```
-
-1. Sends the prompt to an LLM through the OpenRouter chat completions API
-   (using the OpenAI-compatible client).
-2. Advertises a `Read` tool to the model as a JSON function schema.
-3. If the model asks to call the tool, decodes the JSON arguments, reads the
-   requested file and prints its contents. Otherwise it prints the model's
-   plain-text reply.
-
-The code is a single file: [app/main.py](app/main.py).
+AI agents that act on a codebase are quickly becoming part of everyday development. I wanted to understand what is actually happening inside them: how a model "reads" a file, how a JSON schema turns into a real action, and how an agent decides it is finished. Building the core loop by hand is the most direct way to find out.
 
 ## Progress
 
@@ -60,25 +38,3 @@ The challenge is split into stages. Checked items are done.
 - Later stages: Model Context Protocol, LSP servers for better code
   understanding, and structuring a growing codebase so new features don't
   cause regressions
-
-## Running it locally
-
-Requirements: [uv](https://docs.astral.sh/uv/), Python 3.14 or newer, and an
-[OpenRouter API key](https://openrouter.ai/keys).
-
-```sh
-# keep the key in a git-ignored .env file (loaded by your_program.sh)
-echo 'OPENROUTER_API_KEY=sk-or-...' > .env
-
-./your_program.sh -p "Read README.md"
-```
-
-Optional environment variables:
-
-| Variable | Default |
-|---|---|
-| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` |
-| `OPENROUTER_MODEL` | `anthropic/claude-haiku-5.5` |
-
-To run the CodeCrafters tests and submit: `codecrafters test` /
-`codecrafters submit`. CodeCrafters provides its own API key during those runs.
