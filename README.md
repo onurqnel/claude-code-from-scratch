@@ -19,11 +19,13 @@ The challenge is split into stages. Checked items are done.
 - [x] Communicate with the LLM
 - [x] Advertise the read tool
 - [x] Execute the read tool
-- [ ] Implement the agent loop
-- [ ] Implement the write tool
-- [ ] Implement the bash tool
-- [ ] Skills (advertise, invoke, arguments, stacking, bundled scripts,
-      model-selected skills, subagents)
+- [x] Implement the agent loop
+- [x] Implement the write tool
+- [x] Implement the bash tool
+- [ ] Skills
+  - [x] Advertise skills to the LLM
+  - [ ] Invoke a skill by name, pass arguments, stack multiple skills
+  - [ ] Run a script bundled with a skill, model-selected skills, subagents
 - [ ] Language Server Protocol (LSP tool, finding implementations and callers,
       keeping analysis current, repairing edits with diagnostics)
 
@@ -32,9 +34,16 @@ The challenge is split into stages. Checked items are done.
 - Talking to LLMs over a REST API
 - How tool calling works under the hood: JSON schema in, `tool_calls` out,
   arguments arriving as a JSON *string* that has to be decoded
-- The agent loop: let the model think, act, and observe the result, then repeat
-- Executing file edits and system commands safely
-- Managing conversation history and the context window
+- The agent loop: let the model think, act, and observe the result, then repeat.
+  The whole conversation (`user`, `assistant`, `tool` messages) is resent on
+  every turn, and each tool result must reference its `tool_call_id`
+- Executing file edits (Write) and system commands (Bash via `subprocess`),
+  and returning both stdout and stderr so the model can react to failures
+- Managing conversation history and the context window: skills are advertised
+  with progressive disclosure, so only each `SKILL.md` frontmatter (parsed with
+  PyYAML) goes into the system prompt, never the body
+- Handling flaky providers: upstream `429` rate limits are retried
+  automatically with `max_retries`
 - Later stages: Model Context Protocol, LSP servers for better code
   understanding, and structuring a growing codebase so new features don't
   cause regressions
